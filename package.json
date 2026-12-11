@@ -1,0 +1,16 @@
+{
+  "name": "cb-rate-tracker",
+  "private": true,
+  "version": "1.0.0",
+  "description": "几木的加息与利率预期跟踪器 — standalone static site",
+  "scripts": {
+    "build": "node tools/build.mjs"
+  },
+  "devDependencies": {
+    "esbuild": "^0.25.0"
+  },
+  "dependencies": {
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0"
+  }
+}

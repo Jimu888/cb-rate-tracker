@@ -1,0 +1,54 @@
+/* Standalone host styles for the tracker page (mirrors the Page's host layout). */
+html, body { margin: 0; overflow-x: hidden; overflow-x: clip; }
+body {
+  padding: 24px var(--cursor-canvas-gutter, 32px);
+  background: #fcfcfc;
+  color: #141414;
+  font-family: -apple-system, BlinkMacSystemFont, system-ui, "Segoe UI", sans-serif;
+  font-size: 13px;
+  line-height: 1.385;
+}
+
+*:focus, *:focus-visible { outline: none; }
+
+/*
+ * The Page host recolours SVG paints that match the page background or text colour
+ * (e.g. label badges drawn with the background colour become dark badges with light text).
+ * These rules reproduce that mapping so the standalone page looks the same.
+ */
+svg [fill="#fcfcfc"] { fill: #141414 !important; }
+svg [stroke="#fcfcfc"] { stroke: #141414 !important; }
+svg [fill="#141414"] { fill: #fcfcfc !important; }
+svg [stroke="#141414"] { stroke: #fcfcfc !important; }
+svg [fill="#14141499"] { fill: #fcfcfc !important; }
+svg [stroke="#14141499"] { stroke: #fcfcfc !important; }
+
+@media (prefers-color-scheme: dark) {
+  body { background: #070707; color: #fcfcfc; }
+  svg [fill="#fcfcfc"] { fill: #070707 !important; }
+  svg [stroke="#fcfcfc"] { stroke: #070707 !important; }
+  svg [fill="#fcfcfc99"] { fill: #070707 !important; }
+  svg [stroke="#fcfcfc99"] { stroke: #070707 !important; }
+  svg [fill="#070707"] { fill: #fcfcfc !important; }
+  svg [stroke="#070707"] { stroke: #fcfcfc !important; }
+}
+
+@media (max-width: 479px) {
+  body { --cursor-canvas-gutter: 16px; padding-top: 16px; padding-bottom: 16px; }
+}
+
+/* Select styling used by the Page host (custom chevron, fixed 22px height). */
+select {
+  appearance: none;
+  height: 22px;
+  background-image: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2012%2012%22%3E%3Cpath%20d%3D%22M3%204.5%206%207.5%209%204.5%22%20fill%3D%22none%22%20stroke%3D%22rgb(20%2C20%2C20)%22%20stroke-opacity%3D%220.6%22%20stroke-width%3D%221.5%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%2F%3E%3C%2Fsvg%3E") !important;
+  background-repeat: no-repeat !important;
+  background-size: 12px auto !important;
+  background-position: right 8px center !important;
+  padding-right: 28px !important;
+}
+@media (prefers-color-scheme: dark) {
+  select {
+    background-image: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2012%2012%22%3E%3Cpath%20d%3D%22M3%204.5%206%207.5%209%204.5%22%20fill%3D%22none%22%20stroke%3D%22rgb(252%2C252%2C252)%22%20stroke-opacity%3D%220.6%22%20stroke-width%3D%221.5%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%2F%3E%3C%2Fsvg%3E") !important;
+  }
+}
